@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Carta de amor</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f0 0%, #fff0f5 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .carta-container {
+            position: relative;
+            width: 500px;
+            height: 350px;
+            margin-top: -400px;
+            animation: bajar 2s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @keyframes bajar {
+            from { margin-top: -400px; }
+            to { margin-top: 0; }
+        }
+        .carta {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 24px 24px 32px 32px;
+            box-shadow: 0 12px 48px 0 rgba(255,105,180,0.25), 0 2px 8px 0 #fff0f5;
+            position: relative;
+            cursor: pointer;
+            overflow: visible;
+            transition: box-shadow 0.3s, transform 0.3s;
+            border: 4px solid #ffb6d5;
+        }
+        .carta:hover {
+            box-shadow: 0 20px 60px 0 rgba(255,105,180,0.35), 0 4px 16px 0 #fff0f5;
+            transform: scale(1.03);
+        }
+        .carta-tapa {
+            position: absolute;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(135deg, #ff69b4 60%, #d72660 100%);
+            border-radius: 24px 24px 60px 60px/30px 30px 80px 80px;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            transition: transform 1s cubic-bezier(.68,-0.55,.27,1.55);
+            transform-origin: top center;
+            box-shadow: 0 8px 32px 0 rgba(255,105,180,0.18);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .carta-tapa::after {
+            content: "💖";
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 2px 8px #d72660;
+        }
+        .carta.abierta .carta-tapa {
+            transform: rotateX(-120deg);
+        }
+        .carta-cuerpo {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            padding: 100px 50px 40px 50px;
+            box-sizing: border-box;
+            color: #d72660;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 1s;
+            background: repeating-linear-gradient(135deg, #fff 0 10px, #ffe6f0 10px 20px);
+            border-radius: 0 0 32px 32px;
+            box-shadow: 0 4px 24px 0 rgba(255,182,213,0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .carta.abierta .carta-cuerpo {
+            opacity: 1;
+        }
+        .carta-titulo {
+            text-align: center;
+            font-size: 2.1rem;
+            color: #ff69b4;
+            margin-bottom: 18px;
+            font-weight: bold;
+            text-shadow: 0 2px 8px #fff0f5;
+        }
+        .decoracion {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .decoracion.izq {
+            top: -30px;
+            left: -30px;
+            transform: rotate(-20deg);
+        }
+        .decoracion.der {
+            top: -30px;
+            right: -30px;
+            transform: rotate(20deg);
+        }
+        .decoracion.abajo {
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%) rotate(10deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="carta-container">
+        <svg class="decoracion izq" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#ffb6d5" opacity="0.5"/><text x="50%" y="55%" text-anchor="middle" font-size="2.2rem" fill="#ff69b4">💕</text></svg>
+        <svg class="decoracion der" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#ffb6d5" opacity="0.5"/><text x="50%" y="55%" text-anchor="middle" font-size="2.2rem" fill="#ff69b4">💌</text></svg>
+        <svg class="decoracion abajo" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#ffb6d5" opacity="0.5"/><text x="50%" y="55%" text-anchor="middle" font-size="2.2rem" fill="#ff69b4">💘</text></svg>
+        <div class="carta" id="carta">
+            <div class="carta-tapa"></div>
+            <div class="carta-cuerpo">
+                <div class="carta-titulo"> 💌</div>
+                <div style="text-align:center; line-height:1.6; color:#d72660; font-weight:bold;">
+                    Te amo<3 mi amor 💘<br>
+                    <span style="font-size:1.7rem; color:#d72660; font-weight:bold;">Te amo con todo mi corazón, te quiero con todo mi corazon y te adoro con todo mi corazon💗</span>
+                </div>
+            </div>
+        </div>
+        <audio id="audioBesame" src="Besame.mp3"></audio>
+    </div>
+    <script>
+        const carta = document.getElementById('carta');
+        const audio = document.getElementById('audioBesame');
+        let abierta = false;
+        carta.addEventListener('click', function() {
+            if (!abierta) {
+                this.classList.add('abierta');
+                audio.currentTime = 0;
+                audio.play();
+                abierta = true;
+            }
+        });
+    </script>
+</body>
+</html>
